@@ -1,6 +1,6 @@
-# Vielle IA — recettes et nutrition
+# Vielle IA — recettes, nutrition et ventes
 
-Ce projet utilise [CrewAI](https://crewai.com) pour faire collaborer deux agents : un chef crée une recette pour quatre personnes, puis un nutritionniste estime ses valeurs nutritionnelles et propose une variante plus légère.
+Ce projet utilise [CrewAI](https://crewai.com) pour faire collaborer des agents IA. Une crew crée une recette et en estime les valeurs nutritionnelles; une crew séparée analyse les ventes du fichier `data/ventes.csv`.
 
 ## Installation
 
@@ -22,10 +22,15 @@ Depuis la racine du projet :
 crewai run
 ```
 
-Le programme demande l'ingrédient principal. Le rapport complet est enregistré dans `recette.md`. Les valeurs nutritionnelles sont des estimations et peuvent varier selon les produits et la préparation.
+Lancez `crewai run` pour analyser les ventes et créer `ventes.md`.
+
+Pour créer une recette, lancez `uv run run_recipe`; le programme demande l'ingrédient principal et écrit le résultat dans `recette.md`.
+
+Le fichier `data/ventes.csv` doit être présent pour l'analyse des ventes.
 
 ## Configuration
 
 - `src/vielle_ia/config/agents.yaml` définit les rôles et objectifs des agents.
-- `src/vielle_ia/config/tasks.yaml` décrit la création de recette et l'analyse nutritionnelle.
-- `src/vielle_ia/crew.py` assemble les agents dans un processus hiérarchique : le manager (configuré avec `MODEL`) coordonne leurs tâches.
+- `src/vielle_ia/config/tasks.yaml` décrit les tâches de chaque crew.
+- `src/vielle_ia/tools/custom_tool.py` calcule le chiffre d'affaires total et ses répartitions par produit et région.
+- `src/vielle_ia/crew.py` contient les deux crews : la recette en hiérarchique et l'analyse des ventes en séquentiel.

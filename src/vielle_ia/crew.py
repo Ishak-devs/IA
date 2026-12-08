@@ -5,6 +5,8 @@ from crewai import Agent, Crew, Process, Task
 from crewai.agents.agent_builder.base_agent import BaseAgent
 from crewai.project import CrewBase, agent, crew, task
 
+from vielle_ia.tools.custom_tool import SalesRevenueTool
+
 
 @CrewBase
 class VeilleIa:
@@ -51,8 +53,8 @@ class VeilleIa:
                 goal=(
                     "Déléguer recipe_task au chef, puis nutrition_task au "
                     "nutritionniste avec le résultat de la recette. Coordonner "
-                    "et vérifier le travail, sans rédiger la recette ni le "
-                    "rapport nutritionnel à la place des agents."
+                    "et vérifier leur travail sans rédiger la recette ou le "
+                    "rapport nutritionnel à leur place."
                 ),
                 backstory=(
                     "Vous êtes un manager qui orchestre les spécialistes. "
@@ -63,5 +65,51 @@ class VeilleIa:
                 allow_delegation=True,
                 verbose=True,
             ),
+            verbose=True,
+        )
+
+
+@CrewBase
+class AnalyseVentes:
+    """Crew dédiée à l'analyse et à la rédaction du rapport de ventes."""
+
+    agents: List[BaseAgent]
+    tasks: List[Task]
+
+    agents_config = "config/sales_agents.yaml"
+    tasks_config = "config/sales_tasks.yaml"
+
+    @agent
+    def data_analyst(self) -> Agent:
+        return Agent(
+            config=self.agents_config["data_analyst"],
+            tools=[SalesRevenueTool()],
+            verbose=True,
+        )
+
+    @agent
+    def business_writer(self) -> Agent:
+        return Agent(
+            config=self.agents_config["business_writer"],
+            verbose=True,
+        )
+
+    @task
+    def analysis_task(self) -> Task:
+        return Task(config=self.tasks_config["analysis_task"])
+
+    @task
+    def reporting_task(self) -> Task:
+        return Task(
+            config=self.tasks_config["reporting_task"],
+            context=[self.analysis_task()],
+        )
+
+    @crew
+    def crew(self) -> Crew:
+        return Crew(
+            agents=self.agents,
+            tasks=self.tasks,
+            process=Process.sequential,
             verbose=True,
         )

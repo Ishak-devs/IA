@@ -11,6 +11,8 @@ dependencies = [
 [project.scripts]
 vielle_ia = "vielle_ia.main:run"
 run_crew = "vielle_ia.main:run"
+run_recipe = "vielle_ia.main:run_recipe"
+run_sales = "vielle_ia.main:run_sales"
 train = "vielle_ia.main:train"
 replay = "vielle_ia.main:replay"
 test = "vielle_ia.main:test"

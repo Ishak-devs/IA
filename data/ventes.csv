@@ -1,0 +1,11 @@
+date,produit,region,quantite,prix_unitaire
+2026-09-02,Clavier,Nord,12,45.020
+26-09-03,Souris,Sud,30,19.920
+26-09-10,Ecran,Nord,5,229.020
+26-09-15,Clavier,Est,8,45.0
+2026-10-01,Ecran,Sud,9,229.0
+2026-10-04,Souris,Nord,25,19.9
+2026-10-12,Casque,Est,14,79.0
+2026-10-20,Clavier,Sud,20,45.0
+2026-11-03,Casque,Nord,6,79.0
+2026-11-08,Ecran,Est,4,229.0

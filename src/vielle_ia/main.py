@@ -2,7 +2,7 @@
 import sys
 import warnings
 
-from vielle_ia.crew import VeilleIa
+from vielle_ia.crew import AnalyseVentes, VeilleIa
 
 warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")
 
@@ -16,14 +16,27 @@ def _get_ingredient() -> str:
 
 def run():
     """
-    Run the crew.
+    Run the default sales analysis crew.
     """
+    run_sales()
+
+
+def run_recipe():
+    """Run the recipe crew."""
     inputs = {"ingredient": _get_ingredient()}
 
     try:
         VeilleIa().crew().kickoff(inputs=inputs)
     except Exception as e:
         raise Exception(f"An error occurred while running the crew: {e}")
+
+
+def run_sales():
+    """Run the sales analysis crew."""
+    try:
+        AnalyseVentes().crew().kickoff()
+    except Exception as e:
+        raise Exception(f"An error occurred while running the sales crew: {e}")
 
 
 def train():

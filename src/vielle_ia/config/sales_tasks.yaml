@@ -1,0 +1,20 @@
+analysis_task:
+  description: >
+    Analysez les ventes du projet en appelant l'outil Calculer le chiffre
+    d'affaires avec analyze=true. Transmettez exactement les résultats qu'il
+    retourne.
+  expected_output: >
+    Le chiffre d'affaires total, par produit et par région, tel que calculé
+    par l'outil, avec les montants en euros.
+  agent: data_analyst
+
+reporting_task:
+  description: >
+    À partir des résultats de l'analyse précédente, rédigez un bilan commercial
+    en français. Reprenez les montants exactement, sans en recalculer ni en
+    inventer.
+  expected_output: >
+    Un rapport en français et en Markdown présentant le chiffre d'affaires
+    total, puis les montants par produit et par région.
+  agent: business_writer
+  output_file: ventes.md
