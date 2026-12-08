@@ -1,0 +1,41 @@
+// crewai-eval — what "good" means for this crew.
+//
+// Written from your last run: every criterion below is a task's own
+// `expected_output`, which is the bar the crew set for itself. Say what YOU
+// want judged and the next `crewai eval` uses it.
+//
+// Each entry in `criteria` is one yes/no question about the final output, asked
+// and answered on its own. Write them so they can be answered from the output
+// alone — specific to this crew's job, not "is it well written".
+//
+// `task_criteria` and `agent_criteria` ask about one step instead: keyed by a
+// task's name or an agent's role, judged against that step's own output.
+//
+// `assertions` are checked in code, never by a judge: contains, not_contains,
+// regex, min_length, json_parses.
+{
+  "schema": "crewai.eval/v1",
+  "dataset": [
+    {
+      "id": "trace-1",
+      "inputs": {
+        "ingredient": "poulet"
+      },
+      "expected_output": "Une recette complète pour 4 personnes, avec titre, temps de préparation et de cuisson, ingrédients quantifiés et étapes numérotées. La recette complète est suivie d'un tableau nutritionnel estimatif par portion (calories, protéines, glucides et lipides) et d'une variante légère, le tout en français et en Markdown.\n",
+      "criteria": [
+        "Le résultat final est en français et en Markdown.",
+        "La recette indique qu'elle est prévue pour 4 personnes et comprend un titre, les temps de préparation et de cuisson, des ingrédients avec quantités et des étapes numérotées.",
+        "Après la recette complète, le résultat présente un tableau avec les calories, protéines, glucides et lipides estimés par portion.",
+        "Le résultat propose une variante plus légère et indique que les valeurs nutritionnelles sont approximatives."
+      ],
+      "task_criteria": {
+        "recipe_task": [
+          "La recette pour 4 personnes contient un titre, les temps de préparation et de cuisson, une liste d'ingrédients quantifiés et des étapes numérotées complètes."
+        ],
+        "nutrition_task": [
+          "La tâche reprend la recette complète sans omettre le titre, les temps, les ingrédients, les quantités ou les étapes, puis ajoute un tableau nutritionnel estimatif par portion et une variante légère."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+.DS_Store
+.crewai/
+/knowledge/user_preference.txt
+/report.md
+/recette.md

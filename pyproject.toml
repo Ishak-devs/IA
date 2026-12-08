@@ -1,0 +1,25 @@
+[project]
+name = "vielle_ia"
+version = "0.1.0"
+description = "vielle_ia using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools,litellm]>=1.15.50,<2.0.0"
+]
+
+[project.scripts]
+vielle_ia = "vielle_ia.main:run"
+run_crew = "vielle_ia.main:run"
+train = "vielle_ia.main:train"
+replay = "vielle_ia.main:replay"
+test = "vielle_ia.main:test"
+run_with_trigger = "vielle_ia.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
+project_id = "a6779b1f-dea4-4545-aabe-7af0d8248044"

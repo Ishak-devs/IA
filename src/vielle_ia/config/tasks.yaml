@@ -1,0 +1,27 @@
+recipe_task:
+  description: >
+    Créez une recette pour 4 personnes dont l'ingrédient principal est
+    {ingredient}. Indiquez un titre, le temps de préparation et de cuisson,
+    les ingrédients avec leurs quantités et des étapes numérotées complètes.
+  expected_output: >
+    Une recette pour 4 personnes avec un titre, les temps de préparation
+    et de cuisson, la liste des ingrédients avec leurs quantités et des
+    étapes numérotées complètes.
+  agent: chef
+
+nutrition_task:
+  description: >
+    À partir de la recette précédente, reproduisez-la intégralement, sans
+    résumer ni omettre le titre, les temps, les ingrédients, les quantités
+    ou les étapes, et ne modifiez aucune quantité. Ajoutez ensuite une
+    estimation des calories, protéines, glucides et lipides par portion (la
+    recette contient 4 portions), puis proposez une variante plus légère.
+    Précisez que les valeurs sont approximatives.
+  expected_output: >
+    La recette complète pour 4 personnes, avec son titre, les temps de
+    préparation et de cuisson, les ingrédients quantifiés et toutes les
+    étapes numérotées, identiques à la recette du chef. Elle est suivie d'un
+    tableau nutritionnel estimatif par portion (calories, protéines, glucides
+    et lipides), puis d'une variante légère. Le tout en français et en Markdown.
+  agent: nutritionist
+  output_file: recette.md
