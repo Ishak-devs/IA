@@ -6,6 +6,7 @@ from crewai.agents.agent_builder.base_agent import BaseAgent
 from crewai.project import CrewBase, agent, crew, task
 
 from vielle_ia.tools.custom_tool import SalesRevenueTool
+from vielle_ia.tools.travel_tools import CountryInfoTool, WeatherForecastTool
 
 
 @CrewBase
@@ -103,6 +104,60 @@ class AnalyseVentes:
         return Task(
             config=self.tasks_config["reporting_task"],
             context=[self.analysis_task()],
+        )
+
+    @crew
+    def crew(self) -> Crew:
+        return Crew(
+            agents=self.agents,
+            tasks=self.tasks,
+            process=Process.sequential,
+            verbose=True,
+        )
+
+
+@CrewBase
+class PlanifVoyage:
+    """Crew de planification de voyages."""
+
+    agents: List[BaseAgent]
+    tasks: List[Task]
+
+    agents_config = "config/travel_agents.yaml"
+    tasks_config = "config/travel_tasks.yaml"
+
+    @agent
+    def destination_expert(self) -> Agent:
+        return Agent(
+            config=self.agents_config["destination_expert"],
+            tools=[CountryInfoTool(), WeatherForecastTool()],
+            verbose=True,
+        )
+
+    @agent
+    def itinerary_planner(self) -> Agent:
+        return Agent(config=self.agents_config["itinerary_planner"], verbose=True)
+
+    @agent
+    def budget_manager(self) -> Agent:
+        return Agent(config=self.agents_config["budget_manager"], verbose=True)
+
+    @task
+    def destination_task(self) -> Task:
+        return Task(config=self.tasks_config["destination_task"])
+
+    @task
+    def itinerary_task(self) -> Task:
+        return Task(
+            config=self.tasks_config["itinerary_task"],
+            context=[self.destination_task()],
+        )
+
+    @task
+    def budget_task(self) -> Task:
+        return Task(
+            config=self.tasks_config["budget_task"],
+            context=[self.destination_task(), self.itinerary_task()],
         )
 
     @crew

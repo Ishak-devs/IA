@@ -1,8 +1,9 @@
 #!/usr/bin/env python
+import math
 import sys
 import warnings
 
-from vielle_ia.crew import AnalyseVentes, VeilleIa
+from vielle_ia.crew import AnalyseVentes, PlanifVoyage, VeilleIa
 
 warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")
 
@@ -37,6 +38,43 @@ def run_sales():
         AnalyseVentes().crew().kickoff()
     except Exception as e:
         raise Exception(f"An error occurred while running the sales crew: {e}")
+
+
+def _get_travel_inputs() -> dict[str, str | int | float]:
+    destination = input("Ville de destination : ").strip()
+    if not destination:
+        raise ValueError("La ville de destination ne peut pas être vide.")
+
+    country = input("Pays (en anglais) : ").strip()
+    if not country:
+        raise ValueError("Le pays ne peut pas être vide.")
+
+    try:
+        duree = int(input("Durée du voyage en jours : ").strip())
+    except ValueError as error:
+        raise ValueError("La durée doit être un nombre entier de jours.") from error
+    if duree <= 0:
+        raise ValueError("La durée doit être supérieure à zéro.")
+
+    try:
+        budget = float(input("Budget en euros : ").strip().replace(",", "."))
+    except ValueError as error:
+        raise ValueError("Le budget doit être un montant valide en euros.") from error
+    if not math.isfinite(budget) or budget <= 0:
+        raise ValueError("Le budget doit être supérieur à zéro.")
+
+    return {
+        "destination": destination,
+        "country": country,
+        "duree": duree,
+        "budget": budget,
+    }
+
+
+def run_planif_voyage():
+    """Run the travel-planning crew."""
+    inputs = _get_travel_inputs()
+    return PlanifVoyage().crew().kickoff(inputs=inputs)
 
 
 def train():

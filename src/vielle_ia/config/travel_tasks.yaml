@@ -1,0 +1,39 @@
+destination_task:
+  description: >
+    Préparez une fiche de destination pour {destination}, {country}, pour un
+    voyage de {duree} jours. Utilisez l'outil d'informations pays avec le nom
+    du pays en anglais, puis l'outil météo avec la ville, le pays et la durée.
+    Présentez les données utiles au voyageur, indiquez la période couverte par
+    les prévisions, précisez qu'elles ne garantissent pas la météo aux dates
+    exactes du voyage et signalez clairement les informations indisponibles.
+  expected_output: >
+    Une fiche en français avec la capitale et la monnaie du pays, ainsi que
+    les prévisions météo disponibles pour la ville et leur période de validité.
+  agent: destination_expert
+
+itinerary_task:
+  description: >
+    Créez un itinéraire jour par jour pour {duree} jours à {destination},
+    à partir de la fiche de destination précédente. Tenez compte de la météo
+    disponible et proposez des activités adaptées sans inventer des horaires
+    ou des prix précis.
+  expected_output: >
+    Un itinéraire en français, organisé par jour, avec des activités
+    cohérentes et des alternatives adaptées à la météo lorsque nécessaire.
+  agent: itinerary_planner
+
+budget_task:
+  description: >
+    Rédigez le carnet de voyage complet pour {destination}, {country}, sur
+    {duree} jours, avec un budget maximal de {budget} euros. Reprenez la fiche
+    de destination et l'itinéraire précédents. Proposez une répartition
+    estimative du budget, vérifiez que son total ne dépasse pas le montant
+    fourni, puis ajoutez des conseils pratiques. N'inventez pas de prix
+    présentés comme vérifiés.
+  expected_output: >
+    Un carnet de voyage en français et en Markdown, avec une fiche destination,
+    les prévisions et leur période, un itinéraire jour par jour, une répartition
+    estimative du budget dont le total est inférieur ou égal au budget fourni,
+    et des conseils pratiques.
+  agent: budget_manager
+  output_file: voyage.md
